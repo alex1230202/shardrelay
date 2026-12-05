@@ -1,0 +1,19 @@
+test_same_burst_success_only_for_wider_order (test_cli.OfflineCLI.test_same_burst_success_only_for_wider_order) ... ok
+test_all_three_missing_positions_recover (test_shardrelay.Algebra.test_all_three_missing_positions_recover) ... ok
+test_field_by_shift_reduce (test_shardrelay.Algebra.test_field_by_shift_reduce) ... ok
+test_insufficient_and_lengths (test_shardrelay.Algebra.test_insufficient_and_lengths) ... ok
+test_systematic_and_invertible (test_shardrelay.Algebra.test_systematic_and_invertible) ... ok
+test_conflicting_valid_duplicate_rejected (test_shardrelay.Wire.test_conflicting_valid_duplicate_rejected) ... ok
+test_crc_erasures_reorder_and_duplicates (test_shardrelay.Wire.test_crc_erasures_reorder_and_duplicates) ... ok
+test_crc_valid_wrong_data_detected_by_object_hash (test_shardrelay.Wire.test_crc_valid_wrong_data_detected_by_object_hash) ... ok
+test_cross_capture_packets_not_accepted (test_shardrelay.Wire.test_cross_capture_packets_not_accepted) ... ok
+test_empty_and_final_ragged_group (test_shardrelay.Wire.test_empty_and_final_ragged_group) ... ok
+test_manifest_bounds (test_shardrelay.Wire.test_manifest_bounds) ... ok
+test_same_loss_positions_different_outcome (test_shardrelay.Wire.test_same_loss_positions_different_outcome) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.578s
+
+OK
+PASS report 390px
+PASS report 1280px

@@ -1,0 +1,42 @@
+{
+  "upstream": "Backblaze/JavaReedSolomon",
+  "commit": "d3c481dc69471e0c47ff6f67f33d53bde941675e",
+  "cases": 72,
+  "layouts": [
+    {
+      "data": 1,
+      "parity": 1,
+      "shard_bytes": 1
+    },
+    {
+      "data": 3,
+      "parity": 2,
+      "shard_bytes": 64
+    },
+    {
+      "data": 5,
+      "parity": 3,
+      "shard_bytes": 155
+    },
+    {
+      "data": 8,
+      "parity": 4,
+      "shard_bytes": 512
+    },
+    {
+      "data": 12,
+      "parity": 6,
+      "shard_bytes": 1024
+    },
+    {
+      "data": 32,
+      "parity": 10,
+      "shard_bytes": 97
+    }
+  ],
+  "parity_bytes": 117072,
+  "recovered_bytes": 245472,
+  "java_output_sha256": "fc8f281c3935334ab9c71952ef51bec724545732cc62c28f9efa00061f0d2d3a",
+  "python_output_sha256": "fc8f281c3935334ab9c71952ef51bec724545732cc62c28f9efa00061f0d2d3a",
+  "byte_exact": true
+}
