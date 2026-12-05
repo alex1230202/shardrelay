@@ -1,8 +1,8 @@
 # ShardRelay · Backblaze Reed–Solomon 复刻与扩展
 
-**复刻声明：**独立 Python 实现复现 [Backblaze/JavaReedSolomon](https://github.com/Backblaze/JavaReedSolomon) 的系统码校验片和已知擦除恢复行为。固定上游提交 `d3c481dc69471e0c47ff6f67f33d53bde941675e`，实际运行原 Java 程序做 72 组逐字节对照。没有复制上游实现，也不宣称复刻整个库或兼容其示例文件格式。
+**复刻声明：**独立 Python 实现复现 [Backblaze/JavaReedSolomon](https://github.com/Backblaze/JavaReedSolomon) 的校验片与已知擦除恢复。与原 Java 程序（提交 `d3c481dc69471e0c47ff6f67f33d53bde941675e`）做了 72 组逐字节对拍。未复制上游代码，不覆盖其完整 API 或示例文件格式。
 
-**新增优化：**在自定义离线分片协议中实现跨块交织、坏片 CRC 转擦除、整文件 SHA-256 验收。使用 8 个数据片加 4 个校验片时，同一组连续丢 8 个发送位置的实验，整文件恢复由顺序发送的 **9/96** 变为四块交织的 **96/96**；校验数量和发送字节数不变。
+**新增优化：**跨块交织、CRC 检坏片与整文件 SHA-256 校验。每块 8 数据片 + 4 校验片，连续丢 8 个发送位置时，顺序发送恢复 **9/96**，四块交织恢复 **96/96**；两者发送字节数相同。
 
 [实验报告](evidence/report.html) · [设计与复刻边界](docs/DESIGN.md) · [Java 对拍证据](evidence/upstream.json) · [逐试验数据](evidence/trials.csv)
 
@@ -10,7 +10,7 @@
 
 ## 复跑
 
-Python 3.10+，除 NumPy 无其他运行时依赖。Java 对拍可选，需要 JDK 17+ 和 Git。日常测试与合成丢包实验不需 Java。
+需要 Python 3.10+ 和 NumPy。[原版 Java 对拍](docs/DESIGN.md)另需 JDK 17+ 与 Git。
 
 ```sh
 python -m pip install -r requirements.txt
@@ -19,7 +19,7 @@ python -m shardrelay.lab bench build/bench
 python docs/report.py build/bench/summary.json build/bench/report.html
 ```
 
-文件演示（Windows 下把 python 换成 py 即可）：
+文件恢复演示：
 
 ```sh
 python -c "from pathlib import Path; Path('example.bin').write_bytes(bytes(range(256))*200)"
@@ -28,4 +28,4 @@ python -m shardrelay.lab drop-burst demo4/manifest.json demo4/capture.sr lost.sr
 python -m shardrelay.lab recover demo4/manifest.json lost.sr restored.bin
 ```
 
-读写的是定长包记录模拟，不是 UDP，也不包含被动监听、发包服务器或机密性/认证。恢复失败返回 3，不留下伪造的恢复文件。
+丢包实验使用离线包记录，不通过 UDP，也不提供加密或认证。恢复失败返回 3，不写出恢复文件。
